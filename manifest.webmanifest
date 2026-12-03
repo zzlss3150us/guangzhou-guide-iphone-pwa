@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "广州漫游攻略｜大元帅府·洲头咀·太古仓",
+  "short_name": "广州攻略",
+  "description": "广州海珠一日漫游攻略，可离线查看。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ec",
+  "theme_color": "#b03a26",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
