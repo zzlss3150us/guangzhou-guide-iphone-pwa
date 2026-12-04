@@ -1,4 +1,4 @@
-const CACHE_NAME = "guangzhou-guide-v2";
+const CACHE_NAME = "guangzhou-guide-v3";
 const APP_FILES = [
   "./index.html",
   "./manifest.webmanifest",
