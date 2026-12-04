@@ -1,4 +1,4 @@
-const CACHE_NAME = "guangzhou-guide-v3";
+const CACHE_NAME = "guangzhou-guide-v4";
 const APP_FILES = [
   "./index.html",
   "./manifest.webmanifest",
@@ -17,6 +17,14 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  const isDocument = request.mode === "navigate" || request.destination === "document" || url.pathname.endsWith("/index.html");
+  if (isDocument) {
+    event.respondWith(fetch(request, { cache: "no-cache" }).then((response) => {
+      if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
+      return response;
+    }).catch(() => caches.match(request).then((cached) => cached || caches.match("./index.html"))));
+    return;
+  }
   event.respondWith(caches.match(request).then((cached) => cached || fetch(request).then((response) => {
     if (response.ok) {
       const copy = response.clone();
